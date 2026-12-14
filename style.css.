@@ -1,0 +1,26 @@
+/* STYLE GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101020;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+h1 {
+    color: #e83e8c;
+    margin-top: 80px;
+    font-size: 32px;
+}
+
+p {
+    color: #ccccdd;
+    margin-top: 20px;
+    font-size: 18px;
+}
