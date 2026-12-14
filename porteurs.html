@@ -163,11 +163,43 @@ footer {
 </footer>
 
 <script>
-let miraculous = JSON.parse(
-    localStorage.getItem("miraculous")
-) || [];
+    
+const chineseMiraculous = [
+    ["Coccinelle", "Tikki", "Création", "Boucles d'oreilles"],
+    ["Chat", "Plagg", "Destruction", "Bague"],
+    ["Papillon", "Nooroo", "Transmission", "Broche"],
+    ["Paon", "Duusu", "Émotion", "Broche"],
+    ["Renard", "Trixx", "Illusion", "Collier"],
+    ["Tortue", "Wayzz", "Protection", "Bracelet"],
+    ["Abeille", "Pollen", "Action", "Peigne"],
+    ["Souris", "Mullo", "Multiplication", "Pendentif"],
+    ["Bœuf", "Stompp", "Détermination", "Anneau nasal"],
+    ["Tigre", "Roaar", "Exaltation", "Bracelet Panjas"],
+    ["Lapin", "Fluff", "Évolution", "Montre à gousset"],
+    ["Dragon", "Longg", "Perfection", "Collier tour de cou"],
+    ["Serpent", "Sass", "Intuition", "Bracelet"],
+    ["Cheval", "Kaalki", "Migration", "Lunettes"],
+    ["Chèvre", "Ziggy", "Passion", "Barrettes"],
+    ["Singe", "Xuppu", "Dérision", "Diadème"],
+    ["Coq", "Orikko", "Prétention", "Bague"],
+    ["Chien", "Barkk", "Adoration", "Collier"],
+    ["Cochon", "Daizzi", "Jubilation", "Bracelet de cheville"]
+];
 
-let editingIndex = -1;
+let saved = JSON.parse(localStorage.getItem("miraculous"));
+
+let miraculous = saved || chineseMiraculous.map(item => ({
+    jewel: item[0] + " — " + item[3],
+    kwami: item[1],
+    power: item[2],
+    holder: "",
+    box: "Chinois"
+}));
+
+if (!saved) {
+    localStorage.setItem("miraculous", JSON.stringify(miraculous));
+}
+
 
 function saveData() {
     localStorage.setItem(
