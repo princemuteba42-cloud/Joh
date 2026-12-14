@@ -1,26 +1,315 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Les Porteurs - Miraculous System</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registre | Miraculous System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+    border-bottom: 1px solid #34384c;
+}
+
+header h1 {
+    color: #e63946;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #c5c9d8;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 7px;
+    border: 1px solid #444b65;
+    background: #151b30;
+    color: white;
+}
+
+button {
+    padding: 12px 17px;
+    margin: 6px 3px;
+    border: none;
+    border-radius: 7px;
+    background: #e63946;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #303952;
+}
+
+.form-box, .porteur-card {
+    background: #12182b;
+    border: 1px solid #343e5d;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.porteur-card h3 {
+    color: #f0c66e;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #263b32;
+    color: #8fe0ae;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #888da3;
+    padding: 25px;
+    font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>LES PORTEURS</h1>
-        <p>Registre officiel des détenteurs de Miraculous</p>
-    </header>
+<header>
+    <h1>MIRACULOUS SYSTEM</h1>
+    <p>Registre officiel des Miraculous</p>
+</header>
 
-    <main>
-        <h2>Bienvenue dans le registre</h2>
-        <p>Découvrez les identités des porteurs de Miraculous.</p>
-    </main>
+<main>
 
-    <footer>
-        <p>Miraculous System © 2026</p>
-    </footer>
+    <h2>Le registre des porteurs</h2>
+
+    <p style="text-align:center;color:#c5c9d8">
+        Découvrez les bijoux, les Kwamis et leurs pouvoirs.
+    </p>
+
+    <input
+        type="search"
+        id="search"
+        placeholder="Rechercher un Miraculous..."
+    >
+
+    <select id="filter">
+        <option value="Tous">Tous les coffrets</option>
+        <option value="Chinois">Coffret chinois</option>
+        <option value="Américain">Coffret américain</option>
+        <option value="Indien">Coffret indien</option>
+        <option value="Autre">Autres coffrets</option>
+    </select>
+
+    <div style="text-align:center">
+        <button onclick="showForm()">
+            + Ajouter un Miraculous
+        </button>
+    </div>
+
+    <section class="form-box" id="formBox" hidden>
+
+        <h3 id="formTitle">Nouvelle fiche</h3>
+
+        <input id="jewel" placeholder="Nom du bijou">
+        <input id="kwami" placeholder="Nom du Kwami">
+        <input id="power" placeholder="Pouvoir">
+        <input id="holder" placeholder="Nom du porteur (facultatif)">
+
+        <select id="box">
+            <option value="Chinois">Coffret chinois</option>
+            <option value="Américain">Coffret américain</option>
+            <option value="Indien">Coffret indien</option>
+            <option value="Autre">Autre coffret</option>
+        </select>
+
+        <button onclick="saveCard()">Enregistrer</button>
+        <button class="secondary" onclick="closeForm()">Annuler</button>
+
+    </section>
+
+    <div id="cards"></div>
+
+</main>
+
+<footer>
+    Miraculous System © 2026
+</footer>
+
+<script>
+let miraculous = JSON.parse(
+    localStorage.getItem("miraculous")
+) || [];
+
+let editingIndex = -1;
+
+function saveData() {
+    localStorage.setItem(
+        "miraculous",
+        JSON.stringify(miraculous)
+    );
+}
+
+function showForm(index = -1) {
+    editingIndex = index;
+
+    document.getElementById("formBox").hidden = false;
+
+    if (index >= 0) {
+        const item = miraculous[index];
+
+        jewel.value = item.jewel;
+        kwami.value = item.kwami;
+        power.value = item.power;
+        holder.value = item.holder;
+        box.value = item.box;
+
+        formTitle.textContent = "Modifier la fiche";
+    } else {
+        jewel.value = "";
+        kwami.value = "";
+        power.value = "";
+        holder.value = "";
+        box.value = "Chinois";
+
+        formTitle.textContent = "Nouvelle fiche";
+    }
+
+    document.getElementById("formBox").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function closeForm() {
+    document.getElementById("formBox").hidden = true;
+}
+
+function saveCard() {
+    const item = {
+        jewel: jewel.value.trim(),
+        kwami: kwami.value.trim(),
+        power: power.value.trim(),
+        holder: holder.value.trim(),
+        box: box.value
+    };
+
+    if (!item.jewel || !item.kwami || !item.power) {
+        alert("Remplis au moins le bijou, le Kwami et le pouvoir.");
+        return;
+    }
+
+    if (editingIndex >= 0) {
+        miraculous[editingIndex] = item;
+    } else {
+        miraculous.push(item);
+    }
+
+    saveData();
+    closeForm();
+    displayCards();
+}
+
+function displayCards() {
+    const container = document.getElementById("cards");
+    const search = document.getElementById("search").value.toLowerCase();
+    const filter = document.getElementById("filter").value;
+
+    container.innerHTML = "";
+
+    const results = miraculous
+        .map((item, index) => ({ item, index }))
+        .filter(({item}) => {
+            const text = (
+                item.jewel + " " +
+                item.kwami + " " +
+                item.power + " " +
+                item.holder
+            ).toLowerCase();
+
+            return text.includes(search) &&
+                (filter === "Tous" || item.box === filter);
+        });
+
+    if (results.length === 0) {
+        container.innerHTML =
+            "<p style='text-align:center;color:#c5c9d8'>Aucun Miraculous trouvé.</p>";
+        return;
+    }
+
+    results.forEach(({item, index}) => {
+        const card = document.createElement("article");
+        card.className = "porteur-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.jewel;
+
+        const fields = [
+            ["Coffret", item.box],
+            ["Kwami", item.kwami],
+            ["Pouvoir", item.power],
+            ["Porteur", item.holder || "Non attribué"]
+        ];
+
+        card.appendChild(title);
+
+        fields.forEach(([label, value]) => {
+            const p = document.createElement("p");
+            p.textContent = label + " : " + value;
+            card.appendChild(p);
+        });
+
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = item.holder ? "Attribué" : "Disponible";
+        card.appendChild(status);
+
+        const edit = document.createElement("button");
+        edit.textContent = "Modifier";
+        edit.className = "secondary";
+        edit.addEventListener("click", () => showForm(index));
+        card.appendChild(edit);
+
+        container.appendChild(card);
+    });
+}
+
+document.getElementById("search").addEventListener(
+    "input", displayCards
+);
+
+document.getElementById("filter").addEventListener(
+    "change", displayCards
+);
+
+displayCards();
+</script>
 
 </body>
 </html>
+
